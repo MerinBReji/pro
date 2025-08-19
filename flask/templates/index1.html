@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATM Surveillance Project</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #eef2f7;
+        color: #333;
+      }
+
+      header {
+        background-color: #1f3a93;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.8rem;
+        font-weight: 600;
+      }
+
+      main {
+        padding: 40px;
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .atm-list {
+        list-style-type: none;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      .atm-list li {
+        padding: 15px 20px;
+        margin: 15px 0;
+        background: #f8f9fc;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+      }
+
+      .atm-list li:hover {
+        background: #dde4ee;
+        transform: translateY(-3px);
+        text-decoration: none;
+      }
+
+      .atm {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .atm .name {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #1f3a93;
+        text-decoration: none;
+      }
+
+      .atm .location {
+        font-size: 1rem;
+        color: #555;
+        text-decoration: none;
+      }
+
+      .atm a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        width: 100%;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #1f3a93;
+        color: #fff;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      footer a {
+        color: #d1ecf1;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>ATM Surveillance Project</h1>
+    </header>
+
+    <main>
+      <ul class="atm-list">
+        <li>
+          <a href="{{ url_for('video_call') }}">
+            <div class="atm">
+              <span class="name">ATM 1</span>
+              <span class="location">Statue Junction</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('video_call1') }}">
+            <div class="atm">
+              <span class="name">ATM 2</span>
+              <span class="location">Pattom</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm3">
+            <div class="atm">
+              <span class="name">ATM 3</span>
+              <span class="location">Kazhakoottam</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm4">
+            <div class="atm">
+              <span class="name">ATM 4</span>
+              <span class="location">Thampanoor</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm5">
+            <div class="atm">
+              <span class="name">ATM 5</span>
+              <span class="location">East Fort</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm6">
+            <div class="atm">
+              <span class="name">ATM 6</span>
+              <span class="location">Kowdiar</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm7">
+            <div class="atm">
+              <span class="name">ATM 7</span>
+              <span class="location">Vazhuthacaud</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm8">
+            <div class="atm">
+              <span class="name">ATM 8</span>
+              <span class="location">Medical College</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm9">
+            <div class="atm">
+              <span class="name">ATM 9</span>
+              <span class="location">Technopark</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#atm10">
+            <div class="atm">
+              <span class="name">ATM 10</span>
+              <span class="location">Chalai Bazaar</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      &copy; 2025 ATM Surveillance Project. All rights reserved. |
+      <a href="#">Privacy Policy</a>
+    </footer>
+  </body>
+</html>

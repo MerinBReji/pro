@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATM Surveillance Project</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #eef2f7;
+        color: #333;
+      }
+
+      header {
+        background-color: #1f3a93;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.8rem;
+        font-weight: 600;
+      }
+
+      main {
+        padding: 40px;
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .atm-list {
+        list-style-type: none;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      .atm-list li {
+        padding: 15px 20px;
+        margin: 15px 0;
+        background: #f8f9fc;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .atm-list li:hover {
+        background: #dde4ee;
+        transform: translateY(-3px);
+      }
+
+      .atm {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .atm .name {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #1f3a93;
+      }
+
+      .atm .location {
+        font-size: 1rem;
+        color: #555;
+      }
+
+      .atm-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .atm-buttons button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .atm-buttons .view-btn {
+        background-color: #1f3a93;
+        color: #fff;
+      }
+
+      .atm-buttons .view-btn:hover {
+        background-color: #16427e;
+      }
+
+      .atm-buttons .alert-btn {
+        background-color: #e74c3c;
+        color: #fff;
+      }
+
+      .atm-buttons .alert-btn:hover {
+        background-color: #c0392b;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #1f3a93;
+        color: #fff;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      footer a {
+        color: #d1ecf1;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .login-btn {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      .login-btn:hover {
+        background-color: #45a049;
+      }
+
+      /* Logs page styles */
+      .logs-container {
+        margin: 40px auto;
+        max-width: 1200px;
+        padding: 20px;
+      }
+
+      .logs-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .logs-table th,
+      .logs-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .logs-table th {
+        background-color: #1f3a93;
+        color: white;
+      }
+
+      .logs-table tr:nth-child(even) {
+        background-color: #f8f9fc;
+      }
+
+      .logs-table tr:hover {
+        background-color: #eef2f7;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #1f3a93;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background-color: #16427e;
+      }
+    </style>
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>ATM Surveillance Project</h1>
+        <div class="auth-buttons">
+          <button
+            class="login-btn"
+            onclick="location.href='{{ url_for('view_logs') }}'"
+          >
+            Log Details
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <ul class="atm-list">
+        <li>
+          <div class="atm">
+            <span class="name">ATM 1</span>
+            <span class="location">Statue Junction</span>
+            <div class="atm-buttons">
+              <button
+                class="view-btn"
+                onclick="location.href='{{ url_for('video_call') }}'"
+              >
+                Weapon Detection
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call1') }}'"
+              >
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 2</span>
+            <span class="location">Pattom</span>
+            <div class="atm-buttons">
+              <button
+                class="view-btn"
+                onclick="location.href='{{ url_for('video_call') }}'"
+              >
+                Weapon Detection
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call1') }}'"
+              >
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 3</span>
+            <span class="location">Kazhakoottam</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm3'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert3'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 4</span>
+            <span class="location">Thampanoor</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm4'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert4'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 5</span>
+            <span class="location">East Fort</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm5'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert5'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 6</span>
+            <span class="location">Kowdiar</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm6'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert6'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 7</span>
+            <span class="location">Vazhuthacaud</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm7'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert7'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 8</span>
+            <span class="location">Medical College</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm8'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert8'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 9</span>
+            <span class="location">Technopark</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm9'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert9'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="atm">
+            <span class="name">ATM 10</span>
+            <span class="location">Chalai Bazaar</span>
+            <div class="atm-buttons">
+              <button class="view-btn" onclick="location.href='#atm10'">
+                Weapon Detection
+              </button>
+              <button class="alert-btn" onclick="location.href='#alert10'">
+                Face Recognition
+              </button>
+              <button
+                class="alert-btn"
+                onclick="location.href='{{ url_for('video_call2') }}'"
+              >
+                Violence Detection
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      &copy; 2025 ATM Surveillance Project. All rights reserved. |
+      <a href="#">Privacy Policy</a>
+    </footer>
+  </body>
+</html>

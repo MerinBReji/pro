@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>A.T.M. Surveillance</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f2f2f2;
+      }
+
+      #header {
+        background-color: #333;
+        color: #fff;
+        padding: 10px;
+        text-align: center;
+      }
+
+      #main-container {
+        display: flex;
+        margin-top: 30px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      #video-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      #video {
+        max-width: 100%;
+        border: 5px solid #333;
+      }
+
+      #prediction-container {
+        max-width: 400px;
+        flex: 1;
+        padding: 20px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        margin-right: 110px;
+        max-height: 400px;
+        margin-top: 50px;
+      }
+
+      #prediction-container p {
+        font-size: 24px;
+        margin-top: 10px;
+      }
+
+      #end-call-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #d9534f;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 25px;
+        transition: background-color 0.3s ease;
+      }
+      #change-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #d9534f;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 25px;
+        margin-top: 5px;
+        transition: background-color 0.3s ease;
+      }
+      #button-container {
+        display: flex;
+        justify-content: space-around;
+      }
+
+      #end-call-btn:hover {
+        background-color: #c9302c;
+      }
+      .alert-popup {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #ff4444;
+        color: white;
+        padding: 15px;
+        border-radius: 5px;
+        display: none;
+        z-index: 1000;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .alert-popup.visible {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <h1>A.T.M. Surveillance</h1>
+    </div>
+
+    <div id="main-container">
+      <div id="video-container">
+        <img id="video" src="{{ url_for('video_feed') }}" />
+      </div>
+
+      <div id="prediction-container">
+        <p id="letter">Weapon Detected:</p>
+        <!-- <p id="word">Detected Emotion:</p>
+        <p id="sentence">Timer:</p> -->
+      </div>
+    </div>
+    <div id="button-container">
+      <button id="end-call-btn">Back Home</button>
+    </div>
+    <!-- <div id="button-container">
+      <button id="change-btn">Face Recognition</button>
+    </div> -->
+    <div id="weapon-alert" class="alert-popup">
+      ⚠️ Weapon Detected: <span id="alert-weapon-name"></span>
+    </div>
+    <script>
+      // Debugging logger
+      const logger = {
+        log: (message) =>
+          console.log(`[DEBUG] ${new Date().toISOString()}: ${message}`),
+      };
+
+      let alertTimeout = null;
+      let lastAlert = "";
+
+      function showAlert(weaponName) {
+        logger.log(`Attempting to show alert for: ${weaponName}`);
+
+        // Clear any existing timeouts
+        if (alertTimeout) clearTimeout(alertTimeout);
+
+        // Update display
+        const alertDiv = document.getElementById("weapon-alert");
+        const weaponSpan = document.getElementById("alert-weapon-name");
+
+        weaponSpan.textContent = weaponName;
+        alertDiv.classList.add("visible");
+        logger.log("Alert should be visible now");
+
+        // Set timeout to hide
+        alertTimeout = setTimeout(() => {
+          alertDiv.classList.remove("visible");
+          logger.log("Alert hidden");
+        }, 5000); // Show for 5 seconds
+      }
+
+      function fetchData() {
+        fetch("/fetch_data")
+          .then((response) => {
+            if (!response.ok)
+              throw new Error(`HTTP error! status: ${response.status}`);
+            return response.json();
+          })
+          .then((data) => {
+            logger.log(`Received data: ${JSON.stringify(data)}`);
+
+            document.getElementById("letter").textContent =
+              "Detected Weapon: " + data.letter;
+            // showAlert(data.letter);
+            // Only show alert for new weapon detections
+            console.log(data.letter);
+            if (
+              ["Gun", "Knife"].includes(data.letter) &&
+              data.letter !== lastAlert
+            ) {
+              showAlert(data.letter);
+              lastAlert = data.letter;
+            } else if (data.letter === "No Weapons") {
+              lastAlert = "";
+            }
+          })
+          .catch((error) => {
+            console.error("Fetch error:", error);
+            logger.log(`Fetch failed: ${error.message}`);
+          });
+      }
+      function updateVideoFeed() {
+        document.getElementById("video").src = "{{ url_for('video_feed') }}";
+        fetchData();
+      }
+
+      setInterval(updateVideoFeed, 1000);
+
+      // Initial test alert (remove in production)
+      setTimeout(() => showAlert("TEST ALERT"), 2000);
+    </script>
+  </body>
+</html>

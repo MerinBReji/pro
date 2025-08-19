@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Logs</title>
+    <style>
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .login-btn {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      .login-btn:hover {
+        background-color: #45a049;
+      }
+
+      /* Logs page styles */
+      .logs-container {
+        margin: 40px auto;
+        max-width: 1200px;
+        padding: 20px;
+      }
+
+      .logs-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .logs-table th,
+      .logs-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .logs-table th {
+        background-color: #1f3a93;
+        color: white;
+      }
+
+      .logs-table tr:nth-child(even) {
+        background-color: #f8f9fc;
+      }
+
+      .logs-table tr:hover {
+        background-color: #eef2f7;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #1f3a93;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background-color: #16427e;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Security Logs</h1>
+        <div class="auth-buttons">
+          <button
+            class="login-btn"
+            onclick="location.href='{{ url_for('index') }}'"
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="logs-container">
+      <h2>Detection Log History</h2>
+      <table class="logs-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Event Type</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.type }}</td>
+            <td>{{ log.name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+    <footer>
+      &copy; 2025 ATM Surveillance Project. All rights reserved. |
+      <a href="#">Privacy Policy</a>
+    </footer>
+  </body>
+</html>
